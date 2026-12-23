@@ -40,54 +40,152 @@ The long-term vision is to connect email communication with services such as Gma
 - Reduce manual email-management effort.
 
 ---
-
 ## 🏗️ 3. System Architecture
 
-SmartMail follows a modular multi-agent architecture in which each agent handles a specialized task.
+SmartMail AI Agent follows a modular multi-agent architecture. Incoming emails are processed through FastAPI and coordinated by a central orchestrator, which delegates tasks to specialized agents for email classification, meeting extraction, and bug detection.
 
-### Overall architecture
+### Overall System Architecture
 
 ```mermaid
 flowchart TD
-    A["📩 Incoming Emails"] --> B["Email Classification Agent"]
-    B --> C["Main Orchestrator"]
 
-    C --> D["Meeting Scheduling Agent"]
-    C --> E["Bug Feedback Agent"]
-    C --> F["Priority and Action Analysis"]
+    A["CLIENT / USER"]
+    A -->|"Incoming Emails"| B
 
-    D --> G["Meeting Information"]
-    G --> H["Google Calendar Integration<br/>(Planned)"]
+    subgraph API["FASTAPI - API LAYER"]
+        B["Email API"]
+        B1["Validate Email Data"]
+        B2["Prepare Email Record"]
+        B3["Send Email for Processing"]
 
-    E --> I["Bug Details and Severity"]
-    I --> J["GitHub Integration Agent<br/>(Planned)"]
-    J --> K["GitHub Issues<br/>(Planned)"]
+        B --> B1
+        B1 --> B2
+        B2 --> B3
+    end
 
-    F --> L["Email Processing Results"]
+    B3 --> C
 
-    G --> L
-    I --> L
+    subgraph ORCHESTRATOR["MAIN ORCHESTRATOR"]
+        C["Receive Email"]
+        C1["Invoke Email Classification Agent"]
+        C2["Analyze Classification Result"]
 
-    L --> M["Web Dashboard<br/>(Planned)"]
+        C --> C1
+        C1 --> C2
+    end
 
-    style C fill:#dbeafe,stroke:#2563eb,color:#111827
-    style M fill:#dcfce7,stroke:#16a34a,color:#111827
+    subgraph AGENTS["SPECIALIZED AGENT PROCESSING"]
+
+        subgraph EMAIL["EMAIL CLASSIFICATION AGENT"]
+            D1["Identify Email Category"]
+            D2["Determine Priority"]
+            D3["Identify Required Action"]
+
+            D1 --> D2
+            D2 --> D3
+        end
+
+        subgraph MEETING["MEETING SCHEDULING AGENT"]
+            E1["Detect Meeting Request"]
+            E2["Extract Meeting Date"]
+            E3["Extract Meeting Time"]
+            E4["Extract Duration"]
+            E5["Generate Meeting Details"]
+
+            E1 --> E2
+            E2 --> E3
+            E3 --> E4
+            E4 --> E5
+        end
+
+        subgraph BUG["BUG FEEDBACK AGENT"]
+            F1["Detect Bug Report"]
+            F2["Extract Bug Description"]
+            F3["Identify Bug Severity"]
+            F4["Identify Affected Component"]
+            F5["Prepare GitHub Issue"]
+
+            F1 --> F2
+            F2 --> F3
+            F3 --> F4
+            F4 --> F5
+        end
+
+    end
+
+    C1 --> D1
+    C2 -->|"Meeting Request"| E1
+    C2 -->|"Bug Report"| F1
+    C2 -->|"Other Email"| G["General Email Processing"]
+
+    E5 --> H["GOOGLE CALENDAR INTEGRATION<br/>PLANNED"]
+    F5 --> I["GITHUB API INTEGRATION<br/>PLANNED"]
+
+    subgraph RESULT["RESULT PROCESSING"]
+        J["Combine Agent Results"]
+        J1["Generate Structured Response"]
+        J2["Update Processing Status"]
+        J3["Handle Processing Errors"]
+
+        J --> J1
+        J1 --> J2
+        J2 --> J3
+    end
+
+    D3 --> J
+    E5 --> J
+    F5 --> J
+    G --> J
+
+    H -.-> J
+    I -.-> J
+
+    J3 --> K["CLIENT RESPONSE"]
+
+    K --> L["Processed Email Details"]
+    K --> M["Meeting Information"]
+    K --> N["Bug Detection Results"]
+
+    L --> O["WEB DASHBOARD - PLANNED"]
+    M --> O
+    N --> O
+
+    style API fill:#dbeafe,stroke:#2563eb,color:#111827
+    style ORCHESTRATOR fill:#ede9fe,stroke:#7c3aed,color:#111827
+    style EMAIL fill:#dcfce7,stroke:#16a34a,color:#111827
+    style MEETING fill:#fef3c7,stroke:#d97706,color:#111827
+    style BUG fill:#fee2e2,stroke:#dc2626,color:#111827
+    style RESULT fill:#e0f2fe,stroke:#0284c7,color:#111827
 ```
 
-### Architecture explanation
+### Architecture Components
 
 | Component | Responsibility |
 |---|---|
-| Email Classification Agent | Categorizes emails and determines priority |
-| Meeting Scheduling Agent | Extracts meeting dates, times, and duration |
-| Bug Feedback Agent | Detects bugs and extracts technical details |
-| GitHub Agent | Creates and manages GitHub issues (planned) |
-| Main Orchestrator | Coordinates agents and combines results |
-| Web Dashboard | Displays email-processing information (planned) |
+| Client / User | Sends incoming emails |
+| FastAPI | Receives and validates email requests |
+| Main Orchestrator | Coordinates specialized agents |
+| Email Classification Agent | Classifies emails and determines priority |
+| Meeting Scheduling Agent | Extracts meeting date, time, and duration |
+| Bug Feedback Agent | Detects bugs and identifies severity |
+| GitHub Integration | Creates GitHub issues (planned) |
+| Google Calendar Integration | Checks availability and schedules meetings (planned) |
+| Result Processing | Combines and returns agent results |
+| Web Dashboard | Displays processing information (planned) |
 
----
+### Data Processing Flow
 
-## 🔄 4. How SmartMail Works
+1. The client submits an email to the FastAPI backend.
+2. FastAPI validates the incoming email.
+3. The Main Orchestrator receives the email.
+4. The Email Classification Agent identifies its category and priority.
+5. The Orchestrator invokes the appropriate specialized agent.
+6. The Meeting Agent extracts meeting information, or the Bug Agent analyzes technical feedback.
+7. The Orchestrator combines the results.
+8. FastAPI returns the structured processing response.
+9. Future integrations will connect GitHub, Google Calendar, and the Web Dashboard.
+
+**Note:** Email classification, meeting extraction, bug detection, and orchestrator integration are currently implemented. GitHub API integration, Google Calendar integration, persistent database storage, and the Web Dashboard are planned features.## 🔄 4. How SmartMail Works
 
 The following workflow explains how an incoming email is processed.
 
