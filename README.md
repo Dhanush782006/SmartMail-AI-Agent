@@ -440,44 +440,5 @@ Security is an important part of SmartMail development.
 | 10 | OpenAI API Integration | Planned |
 | 11 | End-to-End Testing and Deployment | Planned |
 
----
-
-## 🔮 12. Future Enhancements
-
-- Advanced AI-based email understanding
-- Automatic email response drafting
-- Gmail inbox synchronization
-- Smart meeting scheduling
-- Calendar conflict detection
-- Automatic GitHub issue creation
-- Client feedback analysis
-- Email analytics and reporting
-- Real-time notifications
-- Multi-user support
-- Modern interactive web dashboard
-
----
-
-## 👨‍💻 13. Developer
-
-**Dhanush Kumar Reddy Chintha**
-
-GitHub: [@Dhanush782006](https://github.com/Dhanush782006)
-
-Project Repository:
-
-[SmartMail-AI-Agent](https://github.com/Dhanush782006/SmartMail-AI-Agent)
-
----
-
-## 📄 14. License
-
-License to be decided.
-
----
-
-<p align="center">
-  <strong>SmartMail AI Agent</strong>
-  <br/>
-  Making Email Management Intelligent, Automated, and Productive. 🚀
+nt Intelligent, Automated, and Productive. 🚀
 </p>
