@@ -455,27 +455,7 @@ Security is an important part of SmartMail development.
 - Real-time notifications
 - Multi-user support
 - Modern interactive web dashboard
-
 ---
-
-## 👨‍💻 13. Developer
-
-**Dhanush Kumar Reddy Chintha**
-
-GitHub: [@Dhanush782006](https://github.com/Dhanush782006)
-
-Project Repository:
-
-[SmartMail-AI-Agent](https://github.com/Dhanush782006/SmartMail-AI-Agent)
-
----
-
-## 📄 14. License
-
-License to be decided.
-
----
-
 <p align="center">
   <strong>SmartMail AI Agent</strong>
   <br/>
