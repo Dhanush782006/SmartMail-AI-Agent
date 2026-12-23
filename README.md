@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Automate email management, meeting coordination, and software bug tracking with specialized agents.
+  Automate email classification, meeting coordination, and software bug triage using specialized agents.
 </p>
 
 <p align="center">
@@ -13,39 +13,49 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-Integration-181717?logo=github&logoColor=white)
-![Status](https://img.shields.io/badge/Project-In%20Development-orange)
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
 </p>
 
 ---
 
-## 📌 1. Introduction
+## Table of Contents
 
-SmartMail AI Agent is an intelligent multi-agent email automation platform designed to simplify email management and automate repetitive business workflows.
-
-The system uses specialized agents coordinated through a central orchestrator to analyze incoming emails, identify priorities, extract meeting information, and detect software bug reports.
-
-The long-term vision is to connect email communication with services such as Gmail, Google Calendar, and GitHub.
-
-## 🎯 2. Project Objectives
-
-- Automatically classify and categorize incoming emails.
-- Identify critical, high, medium, and low-priority messages.
-- Detect meeting requests and extract scheduling information.
-- Identify software bugs and customer feedback.
-- Prepare GitHub issues from detected bug reports.
-- Integrate Gmail for email processing.
-- Integrate Google Calendar for meeting scheduling.
-- Provide a centralized web dashboard.
-- Reduce manual email-management effort.
+- [1. Introduction](#1-introduction)
+- [2. Project Objectives](#2-project-objectives)
+- [3. System Architecture](#3-system-architecture)
+- [4. How SmartMail Works](#4-how-smartmail-works)
+- [5. Multi-Agent System](#5-multi-agent-system)
+- [6. Technology Stack](#6-technology-stack)
+- [7. Project Structure](#7-project-structure)
+- [8. Installation and Setup](#8-installation-and-setup)
+- [9. Testing and Current Results](#9-testing-and-current-results)
+- [10. Security](#10-security)
+- [11. Development Roadmap](#11-development-roadmap)
+- [12. Terms of Use, Privacy & Disclaimer](#12-terms-of-use-privacy--disclaimer)
 
 ---
 
-## 🏗️ 3. System Architecture
+## 1. Introduction
 
-SmartMail follows a modular multi-agent architecture in which each agent handles a specialized task.
+**SmartMail AI Agent** is a modular multi-agent email automation platform designed to reduce manual inbox triage and connect email workflows with developer and productivity tools.
 
-### Overall architecture
+A central orchestrator coordinates specialized agents to classify incoming messages, assess priority, extract meeting details, and detect software bug reports. The roadmap targets integrations with **Gmail**, **Google Calendar**, and **GitHub**.
+
+## 2. Project Objectives
+
+- Classify and categorize incoming emails automatically.
+- Assign priority levels (`Critical`, `High`, `Medium`, `Low`).
+- Detect meeting requests and extract scheduling metadata.
+- Identify software bugs and customer feedback for GitHub issue preparation.
+- Integrate with Gmail, Google Calendar, and GitHub APIs (in progress).
+- Provide a centralized web dashboard for reviewing agent outputs (planned).
+
+---
+
+## 3. System Architecture
+
+SmartMail separates responsibilities across specialized agents coordinated by a central orchestrator.
 
 ```mermaid
 flowchart TD
@@ -74,22 +84,18 @@ flowchart TD
     style M fill:#dcfce7,stroke:#16a34a,color:#111827
 ```
 
-### Architecture explanation
-
-| Component | Responsibility |
-|---|---|
-| Email Classification Agent | Categorizes emails and determines priority |
-| Meeting Scheduling Agent | Extracts meeting dates, times, and duration |
-| Bug Feedback Agent | Detects bugs and extracts technical details |
-| GitHub Agent | Creates and manages GitHub issues (planned) |
-| Main Orchestrator | Coordinates agents and combines results |
-| Web Dashboard | Displays email-processing information (planned) |
+| Component | Responsibility | Status |
+|---|---|---|
+| Email Classification Agent | Categorizes emails and determines priority | Active |
+| Meeting Scheduling Agent | Extracts meeting dates, times, titles, and duration | Active |
+| Bug Feedback Agent | Detects bugs, severity, and affected components | Active |
+| Main Orchestrator | Routes payloads, merges outputs, and handles errors | Active |
+| GitHub Integration Agent | Creates and manages GitHub issues from bug reports | Planned |
+| Web Dashboard | Displays processing results and audit history | Planned |
 
 ---
 
-## 🔄 4. How SmartMail Works
-
-The following workflow explains how an incoming email is processed.
+## 4. How SmartMail Works
 
 ```mermaid
 flowchart TD
@@ -112,63 +118,33 @@ flowchart TD
     K --> L["Return Processing Response"]
 ```
 
-### Processing stages
-
-1. Receive an email.
-2. Classify its category and priority.
-3. Identify the appropriate processing agent.
-4. Extract relevant information.
-5. Combine agent results through the orchestrator.
-6. Return structured processing results.
+1. Ingest the incoming email payload.
+2. Classify category and priority.
+3. Dispatch to relevant specialized agents (`Meeting Scheduling`, `Bug Feedback`, or general processing).
+4. Aggregate structured results via the orchestrator.
+5. Return the API response.
 
 ---
 
-## 🤖 5. Multi-Agent System
+## 5. Multi-Agent System
 
 ### 5.1 Email Classification Agent
 
-Responsible for analyzing incoming emails and determining their category and priority.
+- **Categories:** `Technical Issue`, `Meeting Request`, `Billing`, `Sales`, `Support`, `General`
+- **Priority levels:**
 
-**Supported categories:**
-
-- Technical Issue
-- Meeting Request
-- Billing
-- Sales
-- Support
-- General
-
-**Priority levels:**
-
-| Priority | Description |
+| Priority | Typical Scope |
 |---|---|
-| Critical | Production outages and serious incidents |
-| High | Urgent requests and important deadlines |
-| Medium | Regular business communication |
+| Critical | Production outages and severe incidents |
+| High | Time-sensitive requests and deadlines |
+| Medium | Standard operational communication |
 | Low | Newsletters and promotional messages |
 
-**Capabilities:**
-
-- Email categorization
-- Priority identification
-- Action requirement detection
-- Suggested action generation
-- Classification explanation
+- **Outputs:** Category, priority, action flags, suggested next steps, and rationale.
 
 ### 5.2 Meeting Scheduling Agent
 
-Responsible for detecting meeting requests and extracting scheduling information.
-
-**Capabilities:**
-
-- Meeting request detection
-- Meeting date extraction
-- Meeting time extraction
-- Duration extraction
-- Meeting title identification
-- Scheduling information validation
-
-**Example output:**
+Detects scheduling intent and normalizes meeting metadata.
 
 ```json
 {
@@ -182,29 +158,11 @@ Responsible for detecting meeting requests and extracting scheduling information
 }
 ```
 
-Google Calendar availability checking and automatic event creation are planned.
+Calendar availability checks and automatic event creation are planned.
 
 ### 5.3 Bug Feedback Agent
 
-Responsible for detecting software bugs and technical feedback from incoming emails.
-
-**Capabilities:**
-
-- Bug report detection
-- Bug title extraction
-- Bug description extraction
-- Severity identification
-- Affected component identification
-- GitHub issue preparation
-
-**Severity levels:**
-
-- Critical
-- High
-- Medium
-- Low
-
-**Example output:**
+Extracts technical defects and prepares issue payloads (`Critical`, `High`, `Medium`, `Low`).
 
 ```json
 {
@@ -217,63 +175,34 @@ Responsible for detecting software bugs and technical feedback from incoming ema
 }
 ```
 
-Automatic GitHub issue creation is planned.
-
 ### 5.4 GitHub Integration Agent (Planned)
 
-The GitHub Agent will connect detected bug reports to GitHub repositories.
-
-**Planned capabilities:**
-
-- GitHub API integration
-- Automatic issue creation
-- Issue title and description generation
-- Severity-based labels
-- Repository-specific issue management
-- Created issue URL tracking
+Will map detected bugs to target repositories with automated titles, bodies, severity labels, and issue URL tracking.
 
 ### 5.5 Main Orchestrator
 
-The orchestrator coordinates all specialized agents.
-
-**Responsibilities:**
-
-- Process incoming emails.
-- Invoke the Email Classification Agent.
-- Invoke the Meeting Scheduling Agent when appropriate.
-- Invoke the Bug Feedback Agent.
-- Combine agent outputs.
-- Handle processing errors.
-- Return structured results.
+Coordinates agent execution, aggregates responses, and isolates per-agent failures.
 
 ---
 
-## 🧰 6. Technology Stack
+## 6. Technology Stack
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=python,fastapi,git,github,vscode" alt="SmartMail technology stack" />
 </p>
 
-| Technology | Purpose |
+| Layer | Technologies |
 |---|---|
-| Python | Core application development |
-| FastAPI | Backend API framework |
-| Pydantic | Data validation and structured models |
-| Regular Expressions | Information extraction |
-| Git | Version control |
-| GitHub | Source code and planned issue integration |
-| Gmail API | Planned email integration |
-| Google Calendar API | Planned meeting integration |
-| OpenAI API | Planned advanced AI-powered processing |
-| Web Technologies | Planned dashboard development |
+| Backend & Validation | Python 3.10+, FastAPI, Pydantic |
+| Extraction & Tooling | Regular Expressions, Git, GitHub |
+| Planned Integrations | Gmail API, Google Calendar API, GitHub API, OpenAI API, Web UI |
 
 ---
 
-## 📁 7. Project Structure
+## 7. Project Structure
 
 ```text
 SmartMail-AI-Agent/
-│
 ├── app/
 │   ├── agents/
 │   │   ├── __init__.py
@@ -282,17 +211,12 @@ SmartMail-AI-Agent/
 │   │   ├── bug_agent.py
 │   │   ├── github_agent.py
 │   │   └── orchestrator.py
-│   │
-│   ├── models/
-│   │   └── email_models.py
-│   │
-│   ├── integrations/
-│   │
 │   ├── data/
 │   │   └── sample_emails.py
-│   │
+│   ├── integrations/
+│   ├── models/
+│   │   └── email_models.py
 │   └── main.py
-│
 ├── test_bug.py
 ├── test_meeting.py
 ├── requirements.txt
@@ -301,56 +225,38 @@ SmartMail-AI-Agent/
 └── README.md
 ```
 
-*Note: `github_agent.py` and some integration files are planned additions. The actual project structure will be updated as development progresses.*
+> Note: `github_agent.py` and several integration modules are evolving as development progresses.
 
 ---
 
-## ⚙️ 8. Installation and Setup
+## 8. Installation and Setup
 
 ### Prerequisites
 
-- Python 3.10 or later
+- Python 3.10+
 - Git
-- Visual Studio Code
-- GitHub account
+- A GitHub account (for planned issue integrations)
 
-### Step 1: Clone the repository
-
-```bash
-git clone https://github.com/Dhanush782006/SmartMail-AI-Agent.git
-```
-
-### Step 2: Navigate to the project
+### Setup Steps
 
 ```bash
+git clone [https://github.com/Dhanush782006/SmartMail-AI-Agent.git](https://github.com/Dhanush782006/SmartMail-AI-Agent.git)
 cd SmartMail-AI-Agent
-```
-
-### Step 3: Create a virtual environment
-
-```bash
 python -m venv venv
 ```
 
-### Step 4: Activate the virtual environment
-
-**Windows PowerShell:**
+Activate the virtual environment (Windows PowerShell):
 
 ```powershell
 venv\Scripts\Activate.ps1
 ```
 
-### Step 5: Install dependencies
+Install dependencies and configure environment variables:
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env
 ```
-
-### Step 6: Configure environment variables
-
-Create a `.env` file in the project root when external integrations are configured.
-
-Example:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
@@ -358,47 +264,27 @@ GITHUB_TOKEN=your_github_token
 GITHUB_REPOSITORY=Dhanush782006/SmartMail-AI-Agent
 ```
 
-Never commit `.env` or expose API keys and access tokens.
-
-### Step 7: Run the application
+Run the API server:
 
 ```bash
 python -m uvicorn app.main:app --reload
 ```
 
-Local API:
-
-```text
-http://127.0.0.1:8000
-```
-
-FastAPI documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
+- Local API: `http://127.0.0.1:8000`
+- Interactive docs: `http://127.0.0.1:8000/docs`
 
 ---
 
-## 🧪 9. Testing and Current Results
-
-SmartMail currently supports local testing of email classification, meeting extraction, and bug detection.
-
-Run meeting agent test:
+## 9. Testing and Current Results
 
 ```bash
 python test_meeting.py
-```
-
-Run bug feedback agent test:
-
-```bash
 python test_bug.py
 ```
 
-The integrated application has successfully processed the current five-email sample dataset.
+Sample 5-email dataset run:
 
-| Metric | Result |
+| Metric | Value |
 |---|---:|
 | Total Emails | 5 |
 | Successful | 5 |
@@ -406,39 +292,37 @@ The integrated application has successfully processed the current five-email sam
 | Meeting Requests Detected | 1 |
 | Critical Bug Reports Detected | 1 |
 
-These results are from sample testing and are not production performance benchmarks.
+*Sample fixture results only; not a production SLA or accuracy benchmark.*
 
 ---
 
-## 🔐 10. Security
+## 10. Security
 
-Security is an important part of SmartMail development.
-
-- Store credentials in environment variables.
-- Exclude `.env` from Git commits.
-- Never expose GitHub access tokens.
-- Use minimum required API permissions.
-- Validate incoming email data.
-- Handle API errors safely.
-- Avoid exposing sensitive email content in logs.
+- Keep secrets in `.env` and never commit credentials or personal access tokens.
+- Apply least-privilege scopes for OAuth and API tokens.
+- Validate payloads with Pydantic before routing to downstream agents.
+- Redact sensitive email bodies and PII in application logs.
 
 ---
 
-## 🗺️ 11. Development Roadmap
+## 11. Development Roadmap
 
-| Phase | Development | Status |
+| Phase | Milestone | Status |
 |---|---|---|
-| 1 | Project setup and backend API | Completed |
-| 2 | Email Classification Agent | Completed |
-| 3 | Meeting Scheduling Agent | Completed |
-| 4 | Bug Feedback Agent | Completed |
-| 5 | Multi-Agent Orchestrator Integration | Completed |
+| 1–5 | Backend API, Email/Meeting/Bug Agents, Orchestrator | Completed |
 | 6 | GitHub API Integration | Planned |
 | 7 | Gmail Integration | Planned |
 | 8 | Google Calendar Integration | Planned |
 | 9 | Web Dashboard | Planned |
 | 10 | OpenAI API Integration | Planned |
-| 11 | End-to-End Testing and Deployment | Planned |
+| 11 | End-to-End Testing & Deployment | Planned |
 
-nt Intelligent, Automated, and Productive. 🚀
-</p>
+---
+
+## 12. Terms of Use, Privacy & Disclaimer
+
+- **Acceptable Use:** Use this project only on accounts, mailboxes, calendars, and repositories you own or are explicitly authorized to automate. Do not use it for spam, unauthorized scraping, credential harvesting, or abusive API traffic.
+- **Third-Party Terms:** Integrations with Gmail, Google Calendar, GitHub, and OpenAI (when enabled) are governed by each provider's Terms of Service, API policies, and rate limits.
+- **Data Privacy & Compliance:** Incoming emails can contain confidential data, credentials, or PII. Before connecting live mailboxes or LLM APIs, review data-retention settings, obtain necessary consent, and verify compliance with applicable laws (such as GDPR or DPDP).
+- **No Warranty / AI Limitations:** Provided **"as is"** without warranties of any kind. Classification, scheduling extraction, and bug severity outputs can be wrong—require human review before sending replies, booking external meetings, or opening public issues.
+- **License:** Add a `LICENSE` file to the repository (for example, MIT or Apache-2.0) and reference it here so reuse terms are legally unambiguous.
