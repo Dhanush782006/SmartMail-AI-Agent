@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+openai
+python-dotenv
+pydantic
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+itsdangerous
